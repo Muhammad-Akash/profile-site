@@ -616,6 +616,34 @@
         }
       ],
       "links": { "repo": null, "demo": null }
+    },
+    {
+      "slug": "taskbazar",
+      "name": "TaskBazar",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "Micro-task marketplace for Bangladesh — proof in, taka out to bKash, Nagad or USDT.",
+      "tags": ["Next.js", "Capacitor", "Web"],
+      "stack": ["Next.js", "Prisma", "Capacitor", "SQLite"],
+      "cover": "img/taskbazar/cover.webp",
+      "gallery": [
+        { "src": "img/taskbazar/01-landing.webp", "alt": "Landing", "caption": "Landing — the promise, the payout rails, and the live counters" },
+        { "src": "img/taskbazar/02-jobs.webp", "alt": "Find jobs", "caption": "Find jobs — escrow-backed rewards, filtered by platform" },
+        { "src": "img/taskbazar/03-wallet.webp", "alt": "Wallet", "caption": "Wallet — earning, pending and deposit balances, one ledger" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A marketplace for small paid online work: install an app and review it, share a page, watch a video. Workers browse funded campaigns, submit proof, and get approved automatically after a window. Money moves through an internal ledger into bKash, Nagad or USDT, with escrow sitting on the employer's side so the reward is already there before anyone does the work."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Two audiences, one codebase. Employers post campaigns and review proofs, workers do them and chase payouts, and both sit behind the same Next.js app. It ships twice as well — as the web app, and wrapped in Capacitor as an Android shell that loads the same deployment, so a UI change reaches the phone without a store release. The ledger is the careful part: earning, pending and deposit balances are separate, and a withdrawal is a request against escrow rather than a number the client can edit."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
     }
   ]
 }
