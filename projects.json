@@ -2,6 +2,38 @@
   "updated": "2026-11",
   "projects": [
     {
+      "slug": "shohozbill",
+      "name": "ShohozBill",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Billing, collection and field support for an ISP's subscribers — one app, white-labelled per provider.",
+      "tags": ["Kotlin", "Android", "Compose"],
+      "stack": ["Kotlin", "Jetpack Compose", "Mikrotik RouterOS", "REST API"],
+      "cover": "img/shohozbill/cover.webp",
+      "gallery": [
+        { "src": "img/shohozbill/01-home.webp", "alt": "Dashboard", "caption": "Dashboard — billed, collected, due, and the zone split under it" },
+        { "src": "img/shohozbill/02-monitoring.webp", "alt": "Client monitoring", "caption": "Client monitoring — live PPPoE sessions and OLT laser health" },
+        { "src": "img/shohozbill/03-billing.webp", "alt": "Billing list", "caption": "Billing list — who paid, who owes, and a bulk SMS run" },
+        { "src": "img/shohozbill/04-collection.webp", "alt": "Daily collection", "caption": "Daily collection — receive a bill, approve a discount, export CSV" },
+        { "src": "img/shohozbill/05-expense.webp", "alt": "Expense and accounts", "caption": "Expense and accounts — bank, cash and MFS balances with approvals" },
+        { "src": "img/shohozbill/06-ticket.webp", "alt": "Create ticket", "caption": "Create ticket — linking a client snapshots their session and line state" },
+        { "src": "img/shohozbill/07-create-customer.webp", "alt": "Create customer", "caption": "Create customer — the whole signup, matched to the web panel's fields" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "The staff app for an internet provider. A line-man collects a bill and prints a receipt, the office approves a discount, the finance desk reconciles bank, cash and mobile-money balances, and the field team takes tickets that already carry the subscriber's session state. Billing, collection, expenses, support and tasks, in one build."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "It is white-labelled rather than multi-tenant: the same code ships per provider, each with its own name, palette and icon, built as separate flavours from one source. The other half is the plumbing — invoices, sessions and the OLT come from a Mikrotik-backed API, so every screen has to stay usable when the office connection drops. Create-ticket is the piece I like most: pick a client and the ticket is filed with their live session, package, due amount and laser power already attached."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
       "slug": "family-safe",
       "name": "Family Safety",
       "platform": "Android",
