@@ -201,6 +201,52 @@
       }
     },
     {
+      "slug": "calora",
+      "name": "Calora",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Point the camera at a plate, log the meal, and watch the day close.",
+      "tags": [
+        "Kotlin",
+        "Compose",
+        "Android"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "CameraX"
+      ],
+      "cover": "img/calora/cover.webp",
+      "gallery": [
+        {
+          "src": "img/calora/01-home.webp",
+          "alt": "Today",
+          "caption": "Today — calories left, the streak, and one button to scan a meal"
+        },
+        {
+          "src": "img/calora/02-insights.webp",
+          "alt": "Insights",
+          "caption": "Insights — average per day, and the macro split for the week"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A calorie tracker that starts with the camera. Scan a plate and it estimates what is on it, otherwise add the meal by hand; the day then reads as a simple budget — intake, what is left of the goal, and a streak that keeps you honest. History, saved meals and reminders sit one tap away."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The whole design is one screen doing one job. Most trackers lose people in a database of forty thousand foods; this one asks for a photo and a number, and puts the week's shape on a separate Insights tab for when you actually want to look at it. Nothing nags, nothing is red."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
       "slug": "chatbuddy",
       "name": "ChatBuddy",
       "platform": "Android",
@@ -1041,6 +1087,48 @@
         {
           "h": "Why it's interesting",
           "p": "It is white-labelled rather than multi-tenant: the same code ships per provider, each with its own name, palette and icon, built as separate flavours from one source. The other half is the plumbing — invoices, sessions and the OLT come from a Mikrotik-backed API, so every screen has to stay usable when the office connection drops. Create-ticket is the piece I like most: pick a client and the ticket is filed with their live session, package, due amount and laser power already attached."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "sticky-note",
+      "name": "Sticky Note",
+      "platform": "Desktop",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "A yellow note that lives on the desktop — checklists, handwriting, and it stays put.",
+      "tags": [
+        "Tauri 2",
+        "Rust",
+        "React"
+      ],
+      "stack": [
+        "Tauri 2",
+        "Rust",
+        "React",
+        "TypeScript"
+      ],
+      "cover": "img/sticky-note/cover.webp",
+      "gallery": [
+        {
+          "src": "img/sticky-note/01-note.webp",
+          "alt": "The note",
+          "caption": "The note — a checklist in handwriting, saved as you type"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A small always-there note for the desktop: a checklist you can tick off, a date in the header, and a footer showing when it last saved. Several papers to switch between, colour variants, adjustable text size, and it remembers where you parked it."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "It is built on Tauri 2 — a Rust core with a small React front end — so the whole app is a few megabytes instead of a browser bundled into a window. The interface is deliberately analogue: handwriting, paper yellow, a faint shadow, no menu bar. Everything else is left to the operating system."
         }
       ],
       "links": {
