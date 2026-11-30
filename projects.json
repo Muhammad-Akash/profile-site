@@ -644,6 +644,88 @@
         }
       ],
       "links": { "repo": null, "demo": null }
+    },
+    {
+      "slug": "quran",
+      "name": "Hafezi Qur\u2019an",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "A mushaf reader that behaves like a mushaf \u2014 page-accurate, offline, in Bengali.",
+      "tags": ["Kotlin", "Android", "Offline"],
+      "stack": ["Kotlin", "Android", "Uthmani script", "Audio playback"],
+      "cover": "img/quran/cover.webp",
+      "gallery": [
+        { "src": "img/quran/01-reader.webp", "alt": "Reading page", "caption": "Reading \u2014 a full mushaf page, para and page in the footer" },
+        { "src": "img/quran/02-surahs.webp", "alt": "Surah index", "caption": "Index \u2014 114 surahs and 30 paras, searchable" },
+        { "src": "img/quran/03-surah-start.webp", "alt": "Surah opening", "caption": "Opening \u2014 surah header with place of revelation and verse count" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Opens straight into a page of the mushaf, not a list of verses. Page down and you move through the Qur\u2019an the way it is printed, with the para and page number sitting in the footer and the surah name in the header. A sheet holds all 114 surahs and 30 paras with search, and there are reciters, bookmarks and an about screen behind the bottom bar."
+        },
+        {
+          "h": "Why it\u2019s interesting",
+          "p": "The hard requirement is fidelity: Uthmani script, the right ligatures, the ayah markers, and a page break that falls where the printed page breaks \u2014 get any of that wrong and readers notice immediately. Everything is bundled, so the whole musfah works with no network, and the interface is in Bengali because that is who it is for."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
+      "slug": "muaz-app",
+      "name": "MUAZ APP",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Measure a room in AR, turn wall area into paint litres, and price the job.",
+      "tags": ["Kotlin", "ARCore", "Android"],
+      "stack": ["Kotlin", "Android", "ARCore", "Material 3"],
+      "cover": "img/muaz-app/cover.webp",
+      "gallery": [
+        { "src": "img/muaz-app/01-report.webp", "alt": "Project report", "caption": "Project report \u2014 wall area, litres at two coats, estimated budget" },
+        { "src": "img/muaz-app/02-catalogue.webp", "alt": "Paint catalogue", "caption": "Catalogue \u2014 Gems Bond products with coverage and TP rates" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A painting contractor\u2019s tool. Scan a wall or a whole four-wall room with the camera, or type length \u00d7 width \u00d7 height by hand, and the app turns that into paintable area, litres needed at two coats, and a budget in taka. Products come from a Gems Bond catalogue with real TP rates and per-product coverage."
+        },
+        {
+          "h": "Why it\u2019s interesting",
+          "p": "Two ways into the same number: an AR pass for speed, manual entry for when the room is awkward or the light is bad. The estimate is the part that has to be right \u2014 litres come from coverage, not from a flat rule of thumb, so a 110 sft/L silk finish and a 95 sft/L budget matt price differently for the same wall."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
+      "slug": "chatbuddy",
+      "name": "ChatBuddy",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "A chat app that talks to the model straight from the phone \u2014 no server in between.",
+      "tags": ["Kotlin", "Groq API", "Android"],
+      "stack": ["Kotlin", "Android", "Groq API", "Streaming HTTP"],
+      "cover": "img/chatbuddy/cover.webp",
+      "gallery": [
+        { "src": "img/chatbuddy/01-chat.webp", "alt": "Conversation", "caption": "Conversation \u2014 streaming answers, plain bubbles, nothing in the way" },
+        { "src": "img/chatbuddy/02-history.webp", "alt": "Chat history", "caption": "History \u2014 every session kept locally, one tap to reopen" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A chat client with no backend of its own. The phone calls the model API directly, streams the answer into the bubble, and keeps every conversation on the device. Sidebar for past chats, one button for a new one."
+        },
+        {
+          "h": "Why it\u2019s interesting",
+          "p": "Running without a server means the phone owns everything: request shape, retries, and rate limits. The app keeps a small pool of API keys and rotates through them, cooling down a key after a rate limit and retiring one the provider rejects outright, so a conversation keeps going when a single key would have stopped it. Provider details are deliberately kept out of the UI \u2014 the assistant is ChatBuddy and nothing else."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
     }
   ]
 }
