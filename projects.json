@@ -512,27 +512,27 @@
         {
           "src": "img/quran/01-reader.webp",
           "alt": "Reading page",
-          "caption": "Reading — a full mushaf page, para and page in the footer"
+          "caption": "Reading — a full mushaf page inside the ornamental border, para and page in the footer"
         },
         {
           "src": "img/quran/02-surahs.webp",
           "alt": "Surah index",
-          "caption": "Index — 114 surahs and 30 paras, searchable"
+          "caption": "Index — 114 surahs and 30 paras, searchable, same paper"
         },
         {
           "src": "img/quran/03-surah-start.webp",
           "alt": "Surah opening",
-          "caption": "Opening — surah header with place of revelation and verse count"
+          "caption": "Opening — mihrab frame and the surah cartouche in the new style"
         }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "Opens straight into a page of the mushaf, not a list of verses. Page down and you move through the Qur’an the way it is printed, with the para and page number sitting in the footer and the surah name in the header. A sheet holds all 114 surahs and 30 paras with search, and there are reciters, bookmarks and an about screen behind the bottom bar."
+          "p": "Opens straight into a page of the mushaf, not a list of verses. Page across and you move through the Qur’an the way it is printed, inside an ornamental border with the para and page number in the footer and the surah cartouche on its opening page. A sheet holds all 114 surahs and 30 paras with search, and reciters, bookmarks and khatm sit behind the bottom bar."
         },
         {
           "h": "Why it’s interesting",
-          "p": "The hard requirement is fidelity: Uthmani script, the right ligatures, the ayah markers, and a page break that falls where the printed page breaks — get any of that wrong and readers notice immediately. Everything is bundled, so the whole musfah works with no network, and the interface is in Bengali because that is who it is for."
+          "p": "The hard requirement is fidelity: Uthmani script, the right ligatures, the ayah markers, and a page break that falls where the printed page breaks — get any of that wrong and readers notice immediately. The frame is drawn rather than a scanned image, so it stays sharp at any density and never repeats a seam. Everything is bundled, and the interface is in Bengali because that is who it is for."
         }
       ],
       "links": {
