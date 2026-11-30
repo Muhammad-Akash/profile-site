@@ -106,13 +106,14 @@
       "stack": ["Kotlin", "Jetpack Compose", "VpnService", "Userspace tunnel"],
       "cover": "img/itn-vpn/cover.webp",
       "gallery": [
-        { "src": "img/itn-vpn/01-disconnected.webp", "alt": "Disconnected", "caption": "Disconnected — one button, no menus, nothing to configure" },
-        { "src": "img/itn-vpn/02-connected.webp", "alt": "Connected", "caption": "Connected — server, tunnel state, and what moved" }
+        { "src": "img/itn-vpn/01-disconnected.webp", "alt": "Disconnected", "caption": "Disconnected — one button, a pulsing orb and a pixel world map" },
+        { "src": "img/itn-vpn/02-connected.webp", "alt": "Connected", "caption": "Connected — the ring turns green, the server names itself, counters move" },
+        { "src": "img/itn-vpn/03-about.webp", "alt": "Session details", "caption": "Session details — protocol, server and total traffic for the tunnel" }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "A single screen: pick a server, connect, watch the tunnel state. Servers ship as a local JSON list, and the app runs Android's VpnService with a mature userspace tunnel rather than a homegrown protocol."
+          "p": "A single screen: connect, watch the state, see what moved. The orb is the whole interface — blue while idle, green once the tunnel is up, with the server name underneath and live download and upload counters. Servers ship as a local JSON list, and the app runs Android's VpnService with a mature userspace tunnel rather than a homegrown protocol."
         },
         {
           "h": "Why it's interesting",
