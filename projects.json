@@ -2,182 +2,6 @@
   "updated": "2026-11",
   "projects": [
     {
-      "slug": "shohozbill",
-      "name": "ShohozBill",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Billing, collection and field support for an ISP's subscribers — one app, white-labelled per provider.",
-      "tags": ["Kotlin", "Android", "Compose"],
-      "stack": ["Kotlin", "Jetpack Compose", "Mikrotik RouterOS", "REST API"],
-      "cover": "img/shohozbill/cover.webp",
-      "gallery": [
-        { "src": "img/shohozbill/01-home.webp", "alt": "Dashboard", "caption": "Dashboard — billed, collected, due, and the zone split under it" },
-        { "src": "img/shohozbill/02-monitoring.webp", "alt": "Client monitoring", "caption": "Client monitoring — live PPPoE sessions and OLT laser health" },
-        { "src": "img/shohozbill/03-billing.webp", "alt": "Billing list", "caption": "Billing list — who paid, who owes, and a bulk SMS run" },
-        { "src": "img/shohozbill/04-collection.webp", "alt": "Daily collection", "caption": "Daily collection — receive a bill, approve a discount, export CSV" },
-        { "src": "img/shohozbill/05-expense.webp", "alt": "Expense and accounts", "caption": "Expense and accounts — bank, cash and MFS balances with approvals" },
-        { "src": "img/shohozbill/06-ticket.webp", "alt": "Create ticket", "caption": "Create ticket — linking a client snapshots their session and line state" },
-        { "src": "img/shohozbill/07-create-customer.webp", "alt": "Create customer", "caption": "Create customer — the whole signup, matched to the web panel's fields" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "The staff app for an internet provider. A line-man collects a bill and prints a receipt, the office approves a discount, the finance desk reconciles bank, cash and mobile-money balances, and the field team takes tickets that already carry the subscriber's session state. Billing, collection, expenses, support and tasks, in one build."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "It is white-labelled rather than multi-tenant: the same code ships per provider, each with its own name, palette and icon, built as separate flavours from one source. The other half is the plumbing — invoices, sessions and the OLT come from a Mikrotik-backed API, so every screen has to stay usable when the office connection drops. Create-ticket is the piece I like most: pick a client and the ticket is filed with their live session, package, due amount and laser power already attached."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "family-safe",
-      "name": "Family Safety",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Parental control suite — location trail, screen capture, and a supervised browser.",
-      "tags": ["Java", "Android", "Node.js"],
-      "stack": ["Java", "Android", "Node.js relay", "WebRTC", "Firebase", "OpenStreetMap"],
-      "cover": "img/family-safe/cover.webp",
-      "gallery": [
-        { "src": "img/family-safe/01-dashboard.webp", "alt": "Dashboard", "caption": "Dashboard — screen time today, remote actions and the limits below" },
-        { "src": "img/family-safe/02-screen-time.webp", "alt": "Screen time", "caption": "Screen time — daily total, split by app, with a weekly switch" },
-        { "src": "img/family-safe/03-app-management.webp", "alt": "App management", "caption": "App management — per-app limits, blocking and always-allowed" },
-        { "src": "img/family-safe/04-calls-sms.webp", "alt": "Calls and SMS", "caption": "Calls and SMS — every call and message logged from the child phone" },
-        { "src": "img/family-safe/05-family.webp", "alt": "Family", "caption": "Family — the devices bound to one parent" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "One app, two roles. A parent pairs with a child device and then sees where it is, what is on its screen, and who called or messaged — with a supervised browser and an onboarding wizard instead of a manual. No account sign-up; pairing is the whole setup."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The map is the part worth pointing at. It is a custom View drawing Web-Mercator slippy tiles with an in-memory LRU cache of 96, pan and pinch-zoom handled by a ScaleGestureDetector, and no map SDK anywhere in the build — tiles are proxied through the app's own relay so the parent token is the only credential in play. The rest is the unglamorous half: pairing, role switching, and keeping two devices in step when either one sleeps."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "bloomly",
-      "name": "Bloomly",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Parenting companion that changes with the stage — preparing, expecting, or newborn.",
-      "tags": ["Kotlin", "Compose", "Python"],
-      "stack": ["Kotlin", "Jetpack Compose", "Room", "Python", "FAISS", "RAG"],
-      "cover": "img/bloomly/cover.webp",
-      "gallery": [
-        { "src": "img/bloomly/01-home.webp", "alt": "Home", "caption": "Home — the day, the week, and what is due next" },
-        { "src": "img/bloomly/02-ask.webp", "alt": "Ask", "caption": "Ask — an answer written only from sources, numbered as it goes" },
-        { "src": "img/bloomly/03-learn.webp", "alt": "Learn", "caption": "Learn — 133 articles, filtered to the current stage" },
-        { "src": "img/bloomly/04-article.webp", "alt": "Article", "caption": "Article — illustrated, NHS-sourced, sectioned for scanning" },
-        { "src": "img/bloomly/05-plans.webp", "alt": "Plans", "caption": "Plans — family meals for the first week home" },
-        { "src": "img/bloomly/06-profile.webp", "alt": "Profile", "caption": "Profile — stage, family and settings" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Fifteen screens that rearrange themselves around where a parent is on the timeline: a stage picker, a 90-day calendar, an offline Learn shelf, feeding and growth logs, CDC milestone checklists, medicine guidance, and an Ask screen that answers with citations."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Ask is retrieval over a corpus harvested from NHS, CDC and AAP pages and indexed with FAISS — and nothing in the answer is written by the model. Every guidance sentence comes from a page the harvester pulled, so a citation is a real source rather than a plausible-looking one. Most of the work was the pipeline behind that: chunking, routing, and evals for retrieval and answers that run before anything ships."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "itn-vpn",
-      "name": "ITN VPN",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "VPN client for Android, packaged for Play submission.",
-      "tags": ["Kotlin", "Compose", "VpnService"],
-      "stack": ["Kotlin", "Jetpack Compose", "VpnService", "Userspace tunnel"],
-      "cover": "img/itn-vpn/cover.webp",
-      "gallery": [
-        { "src": "img/itn-vpn/01-disconnected.webp", "alt": "Disconnected", "caption": "Disconnected — one button, a pulsing orb and a pixel world map" },
-        { "src": "img/itn-vpn/02-connected.webp", "alt": "Connected", "caption": "Connected — the ring turns green, the server names itself, counters move" },
-        { "src": "img/itn-vpn/03-about.webp", "alt": "Session details", "caption": "Session details — protocol, server and total traffic for the tunnel" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "A single screen: connect, watch the state, see what moved. The orb is the whole interface — blue while idle, green once the tunnel is up, with the server name underneath and live download and upload counters. Servers ship as a local JSON list, and the app runs Android's VpnService with a mature userspace tunnel rather than a homegrown protocol."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The tunnel is the easy part. targetSdk 36, a signed AAB, a data-safety form, a VPN declaration and a privacy policy that has to load without a login — building the client is a weekend, getting it past review is the project."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "meherpur-sheba",
-      "name": "Meherpur Sheba",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Client work — a district services directory, public app plus admin app.",
-      "tags": ["Kotlin", "Firebase", "Client work"],
-      "stack": ["Kotlin", "Android", "Firebase", "Firestore", "Cloud Functions"],
-      "cover": "img/meherpur-sheba/cover.webp",
-      "gallery": [
-        { "src": "img/meherpur-sheba/01-home.webp", "alt": "Home", "caption": "Home — notice ticker, helpline and the nine sections" },
-        { "src": "img/meherpur-sheba/02-categories.webp", "alt": "Categories", "caption": "Categories — 50 categories across nine sections" },
-        { "src": "img/meherpur-sheba/03-doctors.webp", "alt": "Doctors", "caption": "Doctors — 78 entries with hours and one-tap call" },
-        { "src": "img/meherpur-sheba/04-doctor.webp", "alt": "Detail sheet", "caption": "Detail sheet — hours, number, call, map and share" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "A directory of services for Meherpur district across nine sections — emergency, health, education, transport, business, home, community, religious, leisure. Every listing carries hours, area, phone and rating; one tap dials, and the detail sheet adds directions, sharing and saving."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Two apps over one Firebase project: the public app for readers, and an admin app that replaced the client's old PHP panel so content is edited on a phone instead of a server. Signed APK and AAB, Firestore and Storage rules, and a Cloud Function for push — handed over with a written guide rather than a repo and good luck."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "chorus",
-      "name": "Chorus",
-      "platform": "AI",
-      "year": "2026",
-      "status": "Finished",
-      "category": "softwares",
-      "summary": "Pools RAM and VRAM across machines on a LAN to run one large model.",
-      "tags": ["Tauri", "React", "Rust"],
-      "stack": ["Tauri v2", "React 19", "Rust", "llama.cpp", "GGUF"],
-      "cover": "img/chorus/cover.webp",
-      "gallery": [
-        { "src": "img/chorus/01-dashboard.webp", "alt": "Dashboard", "caption": "Cluster dashboard — pooled VRAM, shared RAM and connected nodes" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Most machines can't fit a large model on their own. Chorus lets several Windows machines on the same network share the load, so the model runs across the pool instead of on one box. Each node contributes the memory and compute it can spare; the app handles discovery, distribution, and keeping the nodes in step."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The hard part isn't inference — it's coordination. Nodes join and leave, links are slower than local memory, and the whole thing has to degrade instead of failing. The UI is a Tauri shell over a React front end, with the scheduling and networking in Rust."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
       "slug": "ai-imam",
       "name": "Ai Imam",
       "platform": "Android",
@@ -185,11 +9,24 @@
       "status": "Finished",
       "category": "apps",
       "summary": "Islamic AI assistant — Android client over a Python backend.",
-      "tags": ["Android", "Python", "AI"],
-      "stack": ["Kotlin", "Android", "Python", "LLM API"],
+      "tags": [
+        "Android",
+        "Python",
+        "AI"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Python",
+        "LLM API"
+      ],
       "cover": "img/ai-imam/cover.webp",
       "gallery": [
-        { "src": "img/ai-imam/01-home.webp", "alt": "Ask", "caption": "The opening screen — an assistant that answers from scripture" }
+        {
+          "src": "img/ai-imam/01-home.webp",
+          "alt": "Ask",
+          "caption": "The opening screen — an assistant that answers from scripture"
+        }
       ],
       "body": [
         {
@@ -201,33 +38,10 @@
           "p": "Splitting the app from the model means the answers can improve weekly while the install stays stable. The work was mostly in keeping the two in sync and making the app feel instant while the backend thinks."
         }
       ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "loadshedding-alert",
-      "name": "LoadShedding Alert",
-      "platform": "Web",
-      "year": "2026",
-      "status": "Finished",
-      "category": "softwares",
-      "summary": "Local-first power-cut pre-alerts, built for Bangladesh.",
-      "tags": ["FastAPI", "Python", "Docker"],
-      "stack": ["FastAPI", "Python", "Docker", "Postgres"],
-      "cover": "img/loadshedding-alert/cover.webp",
-      "gallery": [
-        { "src": "img/loadshedding-alert/01-dashboard.webp", "alt": "Dashboard", "caption": "Dashboard — pre-alert, grid status and the week’s outage calendar" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Warns people before the power goes, not after. A FastAPI backend keeps the schedules and pushes alerts to subscribers, with the whole stack containerised so it can run on cheap hardware."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The data is messy and changes constantly, and the network is exactly what you don't have when the power cuts. Design decisions leaned local-first: cache what you can, alert early, and don't block on a perfect connection."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
       "slug": "automated-chatbot",
@@ -237,11 +51,24 @@
       "status": "Running",
       "category": "softwares",
       "summary": "Custom AI chatbot answering on Messenger and WhatsApp.",
-      "tags": ["Python", "AI", "Bots"],
-      "stack": ["Python", "Messenger API", "WhatsApp API", "LLM API"],
+      "tags": [
+        "Python",
+        "AI",
+        "Bots"
+      ],
+      "stack": [
+        "Python",
+        "Messenger API",
+        "WhatsApp API",
+        "LLM API"
+      ],
       "cover": "img/automated-chatbot/cover.webp",
       "gallery": [
-        { "src": "img/automated-chatbot/01-dashboard.webp", "alt": "Dashboard", "caption": "Dashboard \u2014 flow builder, resolution rate and the live chat feed" }
+        {
+          "src": "img/automated-chatbot/01-dashboard.webp",
+          "alt": "Dashboard",
+          "caption": "Dashboard — flow builder, resolution rate and the live chat feed"
+        }
       ],
       "body": [
         {
@@ -253,7 +80,618 @@
           "p": "Two messaging platforms, two very different sets of rules about what you can send and how fast. The interesting work is the conversation state and the queueing, not the model."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "bloomly",
+      "name": "Bloomly",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Parenting companion that changes with the stage — preparing, expecting, or newborn.",
+      "tags": [
+        "Kotlin",
+        "Compose",
+        "Python"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room",
+        "Python",
+        "FAISS",
+        "RAG"
+      ],
+      "cover": "img/bloomly/cover.webp",
+      "gallery": [
+        {
+          "src": "img/bloomly/01-home.webp",
+          "alt": "Home",
+          "caption": "Home — the day, the week, and what is due next"
+        },
+        {
+          "src": "img/bloomly/02-ask.webp",
+          "alt": "Ask",
+          "caption": "Ask — an answer written only from sources, numbered as it goes"
+        },
+        {
+          "src": "img/bloomly/03-learn.webp",
+          "alt": "Learn",
+          "caption": "Learn — 133 articles, filtered to the current stage"
+        },
+        {
+          "src": "img/bloomly/04-article.webp",
+          "alt": "Article",
+          "caption": "Article — illustrated, NHS-sourced, sectioned for scanning"
+        },
+        {
+          "src": "img/bloomly/05-plans.webp",
+          "alt": "Plans",
+          "caption": "Plans — family meals for the first week home"
+        },
+        {
+          "src": "img/bloomly/06-profile.webp",
+          "alt": "Profile",
+          "caption": "Profile — stage, family and settings"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Fifteen screens that rearrange themselves around where a parent is on the timeline: a stage picker, a 90-day calendar, an offline Learn shelf, feeding and growth logs, CDC milestone checklists, medicine guidance, and an Ask screen that answers with citations."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Ask is retrieval over a corpus harvested from NHS, CDC and AAP pages and indexed with FAISS — and nothing in the answer is written by the model. Every guidance sentence comes from a page the harvester pulled, so a citation is a real source rather than a plausible-looking one. Most of the work was the pipeline behind that: chunking, routing, and evals for retrieval and answers that run before anything ships."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "calling-bell-app",
+      "name": "Calling Bell App",
+      "platform": "Android",
+      "year": "2025",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Two phones on one Wi-Fi act as doorbell and receiver.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "LAN"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Local network"
+      ],
+      "cover": "img/calling-bell-app/cover.webp",
+      "gallery": [
+        {
+          "src": "img/calling-bell-app/01-door-bell.webp",
+          "alt": "Door bell",
+          "caption": "Door bell - the saved receivers, the nearby ones, and one big bell"
+        },
+        {
+          "src": "img/calling-bell-app/02-receiver.webp",
+          "alt": "Receiver",
+          "caption": "Receiver - the pair address, the chime and what is waiting"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "One phone sits by the door, one lives with you. Press the bell and the receiver rings wherever it is on the network — no cloud, no subscription."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Local discovery between two devices with no server in the middle, and staying paired after both have been asleep."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "chatbuddy",
+      "name": "ChatBuddy",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "A chat app that talks to the model straight from the phone — no server in between.",
+      "tags": [
+        "Kotlin",
+        "Groq API",
+        "Android"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Groq API",
+        "Streaming HTTP"
+      ],
+      "cover": "img/chatbuddy/cover.webp",
+      "gallery": [
+        {
+          "src": "img/chatbuddy/01-chat.webp",
+          "alt": "Conversation",
+          "caption": "Conversation — streaming answers, plain bubbles, nothing in the way"
+        },
+        {
+          "src": "img/chatbuddy/02-history.webp",
+          "alt": "Chat history",
+          "caption": "History — every session kept locally, one tap to reopen"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A chat client with no backend of its own. The phone calls the model API directly, streams the answer into the bubble, and keeps every conversation on the device. Sidebar for past chats, one button for a new one."
+        },
+        {
+          "h": "Why it’s interesting",
+          "p": "Running without a server means the phone owns everything: request shape, retries, and rate limits. The app keeps a small pool of API keys and rotates through them, cooling down a key after a rate limit and retiring one the provider rejects outright, so a conversation keeps going when a single key would have stopped it. Provider details are deliberately kept out of the UI — the assistant is ChatBuddy and nothing else."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "chorus",
+      "name": "Chorus",
+      "platform": "AI",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "Pools RAM and VRAM across machines on a LAN to run one large model.",
+      "tags": [
+        "Tauri",
+        "React",
+        "Rust"
+      ],
+      "stack": [
+        "Tauri v2",
+        "React 19",
+        "Rust",
+        "llama.cpp",
+        "GGUF"
+      ],
+      "cover": "img/chorus/cover.webp",
+      "gallery": [
+        {
+          "src": "img/chorus/01-dashboard.webp",
+          "alt": "Dashboard",
+          "caption": "Cluster dashboard — pooled VRAM, shared RAM and connected nodes"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Most machines can't fit a large model on their own. Chorus lets several Windows machines on the same network share the load, so the model runs across the pool instead of on one box. Each node contributes the memory and compute it can spare; the app handles discovery, distribution, and keeping the nodes in step."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The hard part isn't inference — it's coordination. Nodes join and leave, links are slower than local memory, and the whole thing has to degrade instead of failing. The UI is a Tauri shell over a React front end, with the scheduling and networking in Rust."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "doom-scrolling",
+      "name": "Doom Scrolling",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Counts your feed swipes, then puts a cap on the day.",
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Offline"
+      ],
+      "stack": [
+        "Kotlin",
+        "AccessibilityService",
+        "SharedPreferences"
+      ],
+      "cover": "img/doom-scrolling/cover.webp",
+      "gallery": [
+        {
+          "src": "img/doom-scrolling/04-floating.webp",
+          "alt": "Floating counter",
+          "caption": "Floating counter — the slayer head keeps the number on screen while you scroll"
+        },
+        {
+          "src": "img/doom-scrolling/02-stats.webp",
+          "alt": "Damage report",
+          "caption": "Stats — the week, the cap breach and the top feeds"
+        },
+        {
+          "src": "img/doom-scrolling/03-settings.webp",
+          "alt": "Settings",
+          "caption": "Settings — access status and the apps that are counted"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "One number for today: how many times a page changed in the feeds you switch on. A daily cap, a seven-day chart and a per-app split. No account and no internet permission, so the count cannot leave the phone."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Counting is easy; not over-counting is the work. A fling is debounced, the day rolls over at local midnight, and a reboot resumes where it left off. The accessibility service is narrowed to the chosen packages and cannot read screen content at all."
+        }
+      ]
+    },
+    {
+      "slug": "family-safe",
+      "name": "Family Safety",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Parental control suite — location trail, screen capture, and a supervised browser.",
+      "tags": [
+        "Java",
+        "Android",
+        "Node.js"
+      ],
+      "stack": [
+        "Java",
+        "Android",
+        "Node.js relay",
+        "WebRTC",
+        "Firebase",
+        "OpenStreetMap"
+      ],
+      "cover": "img/family-safe/cover.webp",
+      "gallery": [
+        {
+          "src": "img/family-safe/01-dashboard.webp",
+          "alt": "Dashboard",
+          "caption": "Dashboard — screen time today, remote actions and the limits below"
+        },
+        {
+          "src": "img/family-safe/02-screen-time.webp",
+          "alt": "Screen time",
+          "caption": "Screen time — daily total, split by app, with a weekly switch"
+        },
+        {
+          "src": "img/family-safe/03-app-management.webp",
+          "alt": "App management",
+          "caption": "App management — per-app limits, blocking and always-allowed"
+        },
+        {
+          "src": "img/family-safe/04-calls-sms.webp",
+          "alt": "Calls and SMS",
+          "caption": "Calls and SMS — every call and message logged from the child phone"
+        },
+        {
+          "src": "img/family-safe/05-family.webp",
+          "alt": "Family",
+          "caption": "Family — the devices bound to one parent"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "One app, two roles. A parent pairs with a child device and then sees where it is, what is on its screen, and who called or messaged — with a supervised browser and an onboarding wizard instead of a manual. No account sign-up; pairing is the whole setup."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The map is the part worth pointing at. It is a custom View drawing Web-Mercator slippy tiles with an in-memory LRU cache of 96, pan and pinch-zoom handled by a ScaleGestureDetector, and no map SDK anywhere in the build — tiles are proxied through the app's own relay so the parent token is the only credential in play. The rest is the unglamorous half: pairing, role switching, and keeping two devices in step when either one sleeps."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "flappy-bird",
+      "name": "Flappy Bird",
+      "platform": "Game",
+      "year": "2024",
+      "status": "Playable",
+      "category": "games",
+      "summary": "Clone in a single HTML file, open and play.",
+      "tags": [
+        "HTML",
+        "Canvas",
+        "Game"
+      ],
+      "stack": [
+        "HTML",
+        "Canvas 2D",
+        "JavaScript"
+      ],
+      "cover": "img/flappy-bird/cover.webp",
+      "gallery": [
+        {
+          "src": "img/flappy-bird/01-gameplay.webp",
+          "alt": "Gameplay",
+          "caption": "Flappy Bird — the whole game in one HTML file"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "The classic, rebuilt as a single file. One tap, one obstacle pattern, one score that you keep trying to beat."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The game is small enough to hold in your head entirely, which makes it a good way to keep your hands on the fundamentals."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "quran",
+      "name": "Hafezi Qur’an",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "A mushaf reader that behaves like a mushaf — page-accurate, offline, in Bengali.",
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Offline"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Uthmani script",
+        "Audio playback"
+      ],
+      "cover": "img/quran/cover.webp",
+      "gallery": [
+        {
+          "src": "img/quran/01-reader.webp",
+          "alt": "Reading page",
+          "caption": "Reading — a full mushaf page, para and page in the footer"
+        },
+        {
+          "src": "img/quran/02-surahs.webp",
+          "alt": "Surah index",
+          "caption": "Index — 114 surahs and 30 paras, searchable"
+        },
+        {
+          "src": "img/quran/03-surah-start.webp",
+          "alt": "Surah opening",
+          "caption": "Opening — surah header with place of revelation and verse count"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Opens straight into a page of the mushaf, not a list of verses. Page down and you move through the Qur’an the way it is printed, with the para and page number sitting in the footer and the surah name in the header. A sheet holds all 114 surahs and 30 paras with search, and there are reciters, bookmarks and an about screen behind the bottom bar."
+        },
+        {
+          "h": "Why it’s interesting",
+          "p": "The hard requirement is fidelity: Uthmani script, the right ligatures, the ayah markers, and a page break that falls where the printed page breaks — get any of that wrong and readers notice immediately. Everything is bundled, so the whole musfah works with no network, and the interface is in Bengali because that is who it is for."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "itn-vpn",
+      "name": "ITN VPN",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "VPN client for Android, packaged for Play submission.",
+      "tags": [
+        "Kotlin",
+        "Compose",
+        "VpnService"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "VpnService",
+        "Userspace tunnel"
+      ],
+      "cover": "img/itn-vpn/cover.webp",
+      "gallery": [
+        {
+          "src": "img/itn-vpn/01-disconnected.webp",
+          "alt": "Disconnected",
+          "caption": "Disconnected — one button, a pulsing orb and a pixel world map"
+        },
+        {
+          "src": "img/itn-vpn/02-connected.webp",
+          "alt": "Connected",
+          "caption": "Connected — the ring turns green, the server names itself, counters move"
+        },
+        {
+          "src": "img/itn-vpn/03-about.webp",
+          "alt": "Session details",
+          "caption": "Session details — protocol, server and total traffic for the tunnel"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A single screen: connect, watch the state, see what moved. The orb is the whole interface — blue while idle, green once the tunnel is up, with the server name underneath and live download and upload counters. Servers ship as a local JSON list, and the app runs Android's VpnService with a mature userspace tunnel rather than a homegrown protocol."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The tunnel is the easy part. targetSdk 36, a signed AAB, a data-safety form, a VPN declaration and a privacy policy that has to load without a login — building the client is a weekend, getting it past review is the project."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "loadshedding-alert",
+      "name": "LoadShedding Alert",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "Local-first power-cut pre-alerts, built for Bangladesh.",
+      "tags": [
+        "FastAPI",
+        "Python",
+        "Docker"
+      ],
+      "stack": [
+        "FastAPI",
+        "Python",
+        "Docker",
+        "Postgres"
+      ],
+      "cover": "img/loadshedding-alert/cover.webp",
+      "gallery": [
+        {
+          "src": "img/loadshedding-alert/01-dashboard.webp",
+          "alt": "Dashboard",
+          "caption": "Dashboard — pre-alert, grid status and the week’s outage calendar"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Warns people before the power goes, not after. A FastAPI backend keeps the schedules and pushes alerts to subscribers, with the whole stack containerised so it can run on cheap hardware."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The data is messy and changes constantly, and the network is exactly what you don't have when the power cuts. Design decisions leaned local-first: cache what you can, alert early, and don't block on a perfect connection."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "meherpur-sheba",
+      "name": "Meherpur Sheba",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Client work — a district services directory, public app plus admin app.",
+      "tags": [
+        "Kotlin",
+        "Firebase",
+        "Client work"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Firebase",
+        "Firestore",
+        "Cloud Functions"
+      ],
+      "cover": "img/meherpur-sheba/cover.webp",
+      "gallery": [
+        {
+          "src": "img/meherpur-sheba/01-home.webp",
+          "alt": "Home",
+          "caption": "Home — notice ticker, helpline and the nine sections"
+        },
+        {
+          "src": "img/meherpur-sheba/02-categories.webp",
+          "alt": "Categories",
+          "caption": "Categories — 50 categories across nine sections"
+        },
+        {
+          "src": "img/meherpur-sheba/03-doctors.webp",
+          "alt": "Doctors",
+          "caption": "Doctors — 78 entries with hours and one-tap call"
+        },
+        {
+          "src": "img/meherpur-sheba/04-doctor.webp",
+          "alt": "Detail sheet",
+          "caption": "Detail sheet — hours, number, call, map and share"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A directory of services for Meherpur district across nine sections — emergency, health, education, transport, business, home, community, religious, leisure. Every listing carries hours, area, phone and rating; one tap dials, and the detail sheet adds directions, sharing and saving."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Two apps over one Firebase project: the public app for readers, and an admin app that replaced the client's old PHP panel so content is edited on a phone instead of a server. Signed APK and AAB, Firestore and Storage rules, and a Cloud Function for push — handed over with a written guide rather than a repo and good luck."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "muaz-app",
+      "name": "MUAZ APP",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Measure a room in AR, turn wall area into paint litres, and price the job.",
+      "tags": [
+        "Kotlin",
+        "ARCore",
+        "Android"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "ARCore",
+        "Material 3"
+      ],
+      "cover": "img/muaz-app/cover.webp",
+      "gallery": [
+        {
+          "src": "img/muaz-app/01-report.webp",
+          "alt": "Project report",
+          "caption": "Project report — wall area, litres at two coats, estimated budget"
+        },
+        {
+          "src": "img/muaz-app/02-catalogue.webp",
+          "alt": "Paint catalogue",
+          "caption": "Catalogue — Gems Bond products with coverage and TP rates"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A painting contractor’s tool. Scan a wall or a whole four-wall room with the camera, or type length × width × height by hand, and the app turns that into paintable area, litres needed at two coats, and a budget in taka. Products come from a Gems Bond catalogue with real TP rates and per-product coverage."
+        },
+        {
+          "h": "Why it’s interesting",
+          "p": "Two ways into the same number: an AR pass for speed, manual entry for when the room is awkward or the light is bad. The estimate is the part that has to be right — litres come from coverage, not from a flat rule of thumb, so a 110 sft/L silk finish and a 95 sft/L budget matt price differently for the same wall."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
       "slug": "my-masjid-azan",
@@ -263,12 +701,29 @@
       "status": "Finished",
       "category": "apps",
       "summary": "Prayer times with a home-screen widget that resizes to any size.",
-      "tags": ["Android", "Widget", "Kotlin"],
-      "stack": ["Kotlin", "Android", "App Widgets", "WorkManager"],
+      "tags": [
+        "Android",
+        "Widget",
+        "Kotlin"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "App Widgets",
+        "WorkManager"
+      ],
       "cover": "img/my-masjid-azan/cover.webp",
       "gallery": [
-        { "src": "img/my-masjid-azan/01-home.webp", "alt": "Prayer times", "caption": "Prayer times for the day, with a per-prayer alarm" },
-        { "src": "img/my-masjid-azan/02-qibla.webp", "alt": "Qibla", "caption": "Qibla — live bearing, distance to the Kaaba, sensor accuracy" }
+        {
+          "src": "img/my-masjid-azan/01-home.webp",
+          "alt": "Prayer times",
+          "caption": "Prayer times for the day, with a per-prayer alarm"
+        },
+        {
+          "src": "img/my-masjid-azan/02-qibla.webp",
+          "alt": "Qibla",
+          "caption": "Qibla — live bearing, distance to the Kaaba, sensor accuracy"
+        }
       ],
       "body": [
         {
@@ -280,7 +735,150 @@
           "p": "Android widgets resize continuously and the system gives you very little to work with. Getting the layout smooth at every size meant treating the widget as a small layout engine rather than a fixed view."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "neon-breaker",
+      "name": "Neon Breaker",
+      "platform": "Game",
+      "year": "2025",
+      "status": "Playable",
+      "category": "games",
+      "summary": "Offline brick breaker — one level, three lives, no install.",
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Game"
+      ],
+      "stack": [
+        "JavaScript",
+        "Canvas 2D",
+        "HTML"
+      ],
+      "cover": "img/neon-breaker/cover.webp",
+      "gallery": [
+        {
+          "src": "img/neon-breaker/01-gameplay.webp",
+          "alt": "Gameplay",
+          "caption": "Neon Breaker — the brick field and its one-level challenge"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A DX Ball-style brick breaker in a single page. Open the file, the game runs — no server, no network, no downloaded assets."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Built to be one level that feels finished: fixed collision, readable feedback, and a difficulty curve that's tight rather than long."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "dx-ball-antigravity",
+      "name": "Neon Dx Ball",
+      "platform": "Game",
+      "year": "2025",
+      "status": "Playable",
+      "category": "games",
+      "summary": "Neon brick breaker with dynamic ball-speed scaling.",
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Game"
+      ],
+      "stack": [
+        "JavaScript",
+        "Canvas 2D",
+        "HTML"
+      ],
+      "cover": "img/dx-ball-antigravity/cover.webp",
+      "gallery": [
+        {
+          "src": "img/dx-ball-antigravity/01-gameplay.webp",
+          "alt": "Gameplay",
+          "caption": "Neon Dx Ball — ball speed scales with every brick"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A fast-completion take on DX Ball: one level, and the ball speeds up as the grid empties, so the last bricks are the hardest."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Scaling speed dynamically changes how the game feels more than any amount of level design. Tuning it so it stays fair is the whole trick."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "no-ads-qibla-compass",
+      "name": "No Ads Qibla Compass",
+      "platform": "Android",
+      "year": "2025",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Qibla direction from GPS and sensors, no advertising.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Sensors"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Location",
+        "Magnetometer"
+      ],
+      "cover": "img/no-ads-qibla-compass/cover.webp",
+      "gallery": [
+        {
+          "src": "img/no-ads-qibla-compass/00-mockup.webp",
+          "alt": "Hero art",
+          "caption": "Hero art — accurate Qibla finder, 276° from true north",
+          "wide": true
+        },
+        {
+          "src": "img/no-ads-qibla-compass/01-compass.webp",
+          "alt": "Compass",
+          "caption": "Compass — live bearing with no ads"
+        },
+        {
+          "src": "img/no-ads-qibla-compass/02-direction.webp",
+          "alt": "Direction",
+          "caption": "Direction — bearing, distance to the Kaaba, last update"
+        },
+        {
+          "src": "img/no-ads-qibla-compass/03-map.webp",
+          "alt": "Map",
+          "caption": "Map — where you are, against the Kaaba"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Finds the direction of the Kaaba using position and the device's sensors, and points at it. No ads, no accounts, no tracking."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Compasses drift and phones lie about their sensors. The work was in calibration and in being honest when accuracy is poor instead of confidently pointing the wrong way."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
       "slug": "pc-controller",
@@ -290,8 +888,18 @@
       "status": "Finished",
       "category": "softwares",
       "summary": "Phone as keyboard, mouse and second monitor for the PC.",
-      "tags": ["Python", "Android", "Streaming"],
-      "stack": ["Python", "CustomTkinter", "Android", "WebSocket", "MJPEG"],
+      "tags": [
+        "Python",
+        "Android",
+        "Streaming"
+      ],
+      "stack": [
+        "Python",
+        "CustomTkinter",
+        "Android",
+        "WebSocket",
+        "MJPEG"
+      ],
       "cover": "img/pc-controller/cover.webp",
       "gallery": [
         {
@@ -321,62 +929,10 @@
           "p": "Video and input ride separate sockets, so a saturated link makes the picture choppy while clicks and typing stay responsive. The mirrored screen is a trackpad, not a touchscreen: dragging moves the pointer relatively and a tap clicks, so you can move somewhere and look before committing. Discovery, reconnect and a UI that stays usable when the link drops were most of the work."
         }
       ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "youtube-fastforward",
-      "name": "YouTube FastForward",
-      "platform": "Browser",
-      "year": "2026",
-      "status": "Finished",
-      "category": "tools",
-      "summary": "Sponsor skipping plus playback speed and measurement-driven volume levelling.",
-      "tags": ["Chrome", "JavaScript", "Extension"],
-      "stack": ["Manifest V3", "JavaScript", "Web Audio", "dBFS AGC"],
-      "cover": "img/youtube-fastforward/cover.webp",
-      "gallery": [
-        { "src": "img/youtube-fastforward/01-popup.webp", "alt": "Popup", "caption": "Popup - auto-skip categories, time saved and segments skipped" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Keyboard-driven playback speed, and a leveller that reads the actual loudness of the audio and normalises it, so quiet videos and loud ads end up at the same volume."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Volume levelling by measurement rather than guesswork: a rolling dBFS reading feeds an automatic gain control. Most of the bug history came from edge cases — the first Short, the stalled measurement window, the watchdog that killed the leveller after a track change."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "tuee",
-      "name": "Tuee",
-      "platform": "Android",
-      "year": "2026",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Home-cooked meals — native Android app.",
-      "tags": ["Android", "Kotlin", "Native"],
-      "stack": ["Kotlin", "Android", "Jetpack"],
-      "cover": "img/tuee/cover.webp",
-      "gallery": [
-        { "src": "img/tuee/01-recipes.webp", "alt": "Recipes", "caption": "Recipes — 41 dishes across 10 cuisines" },
-        { "src": "img/tuee/02-recipes-list.webp", "alt": "Shortlist", "caption": "The shortlist — what is safe for both of you, with calories" },
-        { "src": "img/tuee/03-chat.webp", "alt": "Chat", "caption": "Chat — a private thread for two, plus a kitchen assistant" },
-        { "src": "img/tuee/04-meal-plan.webp", "alt": "Meal plan", "caption": "Meal plan — the week, the dish catalogue and the shopping list" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Connects people who cook at home with people who want to eat it. Browsing, ordering, and the usual marketplace flow, built as a native Android app."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Started as a web build, later rebuilt natively for the feel and the platform integration. Carrying the design language across that change without losing the details was the real exercise."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
       "slug": "portable-ai-assistant",
@@ -386,11 +942,24 @@
       "status": "Finished",
       "category": "apps",
       "summary": "Pocket assistant wired to a hosted LLM API.",
-      "tags": ["Android", "Python", "API"],
-      "stack": ["Kotlin", "Android", "Python", "Groq API"],
+      "tags": [
+        "Android",
+        "Python",
+        "API"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Python",
+        "Groq API"
+      ],
       "cover": "img/portable-ai-assistant/cover.webp",
       "gallery": [
-        { "src": "img/portable-ai-assistant/01-assistant.webp", "alt": "Assistant", "caption": "Assistant — push to talk, live API status and the last answer" }
+        {
+          "src": "img/portable-ai-assistant/01-assistant.webp",
+          "alt": "Assistant",
+          "caption": "Assistant — push to talk, live API status and the last answer"
+        }
       ],
       "body": [
         {
@@ -402,220 +971,82 @@
           "p": "Keeping latency low on mobile means streaming responses and never blocking the interface. Most of the tuning was in how much context gets sent and when."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
-      "slug": "no-ads-qibla-compass",
-      "name": "No Ads Qibla Compass",
-      "platform": "Android",
-      "year": "2025",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Qibla direction from GPS and sensors, no advertising.",
-      "tags": ["Android", "Kotlin", "Sensors"],
-      "stack": ["Kotlin", "Android", "Location", "Magnetometer"],
-      "cover": "img/no-ads-qibla-compass/cover.webp",
-      "gallery": [
-        { "src": "img/no-ads-qibla-compass/00-mockup.webp", "alt": "Hero art", "caption": "Hero art — accurate Qibla finder, 276° from true north", "wide": true },
-        { "src": "img/no-ads-qibla-compass/01-compass.webp", "alt": "Compass", "caption": "Compass — live bearing with no ads" },
-        { "src": "img/no-ads-qibla-compass/02-direction.webp", "alt": "Direction", "caption": "Direction — bearing, distance to the Kaaba, last update" },
-        { "src": "img/no-ads-qibla-compass/03-map.webp", "alt": "Map", "caption": "Map — where you are, against the Kaaba" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Finds the direction of the Kaaba using position and the device's sensors, and points at it. No ads, no accounts, no tracking."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Compasses drift and phones lie about their sensors. The work was in calibration and in being honest when accuracy is poor instead of confidently pointing the wrong way."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "calling-bell-app",
-      "name": "Calling Bell App",
-      "platform": "Android",
-      "year": "2025",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Two phones on one Wi-Fi act as doorbell and receiver.",
-      "tags": ["Android", "Kotlin", "LAN"],
-      "stack": ["Kotlin", "Android", "Local network"],
-      "cover": "img/calling-bell-app/cover.webp",
-      "gallery": [
-        { "src": "img/calling-bell-app/01-door-bell.webp", "alt": "Door bell", "caption": "Door bell - the saved receivers, the nearby ones, and one big bell" },
-        { "src": "img/calling-bell-app/02-receiver.webp", "alt": "Receiver", "caption": "Receiver - the pair address, the chime and what is waiting" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "One phone sits by the door, one lives with you. Press the bell and the receiver rings wherever it is on the network — no cloud, no subscription."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Local discovery between two devices with no server in the middle, and staying paired after both have been asleep."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "doom-scrolling",
-      "name": "Doom Scrolling",
+      "slug": "shohozbill",
+      "name": "ShohozBill",
       "platform": "Android",
       "year": "2026",
       "status": "Finished",
       "category": "apps",
-      "summary": "Counts your feed swipes, then puts a cap on the day.",
-      "tags": ["Kotlin", "Android", "Offline"],
-      "stack": ["Kotlin", "AccessibilityService", "SharedPreferences"],
-      "cover": "img/doom-scrolling/cover.webp",
+      "summary": "Billing, collection and field support for an ISP's subscribers — one app, white-labelled per provider.",
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Compose"
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Mikrotik RouterOS",
+        "REST API"
+      ],
+      "cover": "img/shohozbill/cover.webp",
       "gallery": [
-        { "src": "img/doom-scrolling/04-floating.webp", "alt": "Floating counter", "caption": "Floating counter — the slayer head keeps the number on screen while you scroll" },
-        { "src": "img/doom-scrolling/02-stats.webp", "alt": "Damage report", "caption": "Stats — the week, the cap breach and the top feeds" },
-        { "src": "img/doom-scrolling/03-settings.webp", "alt": "Settings", "caption": "Settings — access status and the apps that are counted" }
+        {
+          "src": "img/shohozbill/01-home.webp",
+          "alt": "Dashboard",
+          "caption": "Dashboard — billed, collected, due, and the zone split under it"
+        },
+        {
+          "src": "img/shohozbill/02-monitoring.webp",
+          "alt": "Client monitoring",
+          "caption": "Client monitoring — live PPPoE sessions and OLT laser health"
+        },
+        {
+          "src": "img/shohozbill/03-billing.webp",
+          "alt": "Billing list",
+          "caption": "Billing list — who paid, who owes, and a bulk SMS run"
+        },
+        {
+          "src": "img/shohozbill/04-collection.webp",
+          "alt": "Daily collection",
+          "caption": "Daily collection — receive a bill, approve a discount, export CSV"
+        },
+        {
+          "src": "img/shohozbill/05-expense.webp",
+          "alt": "Expense and accounts",
+          "caption": "Expense and accounts — bank, cash and MFS balances with approvals"
+        },
+        {
+          "src": "img/shohozbill/06-ticket.webp",
+          "alt": "Create ticket",
+          "caption": "Create ticket — linking a client snapshots their session and line state"
+        },
+        {
+          "src": "img/shohozbill/07-create-customer.webp",
+          "alt": "Create customer",
+          "caption": "Create customer — the whole signup, matched to the web panel's fields"
+        }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "One number for today: how many times a page changed in the feeds you switch on. A daily cap, a seven-day chart and a per-app split. No account and no internet permission, so the count cannot leave the phone."
+          "p": "The staff app for an internet provider. A line-man collects a bill and prints a receipt, the office approves a discount, the finance desk reconciles bank, cash and mobile-money balances, and the field team takes tickets that already carry the subscriber's session state. Billing, collection, expenses, support and tasks, in one build."
         },
         {
           "h": "Why it's interesting",
-          "p": "Counting is easy; not over-counting is the work. A fling is debounced, the day rolls over at local midnight, and a reboot resumes where it left off. The accessibility service is narrowed to the chosen packages and cannot read screen content at all."
-        }
-      ]
-    },
-        {
-      "slug": "wattscope",
-      "name": "WattScope",
-      "platform": "Desktop",
-      "year": "2025",
-      "status": "Finished",
-      "category": "softwares",
-      "summary": "Power-supply wattage calculator for PC builds.",
-      "tags": ["C#", ".NET", "Desktop"],
-      "stack": ["C#", ".NET", "WPF"],
-      "cover": "img/wattscope/cover.webp",
-      "gallery": [
-        { "src": "img/wattscope/01-dashboard.webp", "alt": "Dashboard", "caption": "Dashboard — live wall-power estimate, breakdown and a 60-second chart" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Add up the parts of a build and get an honest recommendation for how much power supply it needs, with headroom rather than a marketing number."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "A small tool where the value is entirely in the numbers being right and the interface staying out of the way."
+          "p": "It is white-labelled rather than multi-tenant: the same code ships per provider, each with its own name, palette and icon, built as separate flavours from one source. The other half is the plumbing — invoices, sessions and the OLT come from a Mikrotik-backed API, so every screen has to stay usable when the office connection drops. Create-ticket is the piece I like most: pick a client and the ticket is filed with their live session, package, due amount and laser power already attached."
         }
       ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "volume-control-pro",
-      "name": "Volume Control Pro",
-      "platform": "Android",
-      "year": "2025",
-      "status": "Finished",
-      "category": "apps",
-      "summary": "Fine-grained volume control the stock panel never gave you.",
-      "tags": ["Android", "Kotlin", "Audio"],
-      "stack": ["Kotlin", "Android", "AudioManager"],
-      "cover": "img/volume-control-pro/cover.webp",
-      "gallery": [
-        { "src": "img/volume-control-pro/01-mixer.webp", "alt": "Mixer", "caption": "Mixer — per-app levels, the system bus and automation profiles" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "More steps, per-stream control, and the adjustments Android's default panel hides behind three taps."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Android's audio streams are separate and each has its own rules. Presenting them together without confusing anyone was the whole design problem."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "neon-breaker",
-      "name": "Neon Breaker",
-      "platform": "Game",
-      "year": "2025",
-      "status": "Playable",
-      "category": "games",
-      "summary": "Offline brick breaker — one level, three lives, no install.",
-      "tags": ["JavaScript", "Canvas", "Game"],
-      "stack": ["JavaScript", "Canvas 2D", "HTML"],
-      "cover": "img/neon-breaker/cover.webp",
-      "gallery": [
-        { "src": "img/neon-breaker/01-gameplay.webp", "alt": "Gameplay", "caption": "Neon Breaker — the brick field and its one-level challenge" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "A DX Ball-style brick breaker in a single page. Open the file, the game runs — no server, no network, no downloaded assets."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Built to be one level that feels finished: fixed collision, readable feedback, and a difficulty curve that's tight rather than long."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "dx-ball-antigravity",
-      "name": "Neon Dx Ball",
-      "platform": "Game",
-      "year": "2025",
-      "status": "Playable",
-      "category": "games",
-      "summary": "Neon brick breaker with dynamic ball-speed scaling.",
-      "tags": ["JavaScript", "Canvas", "Game"],
-      "stack": ["JavaScript", "Canvas 2D", "HTML"],
-      "cover": "img/dx-ball-antigravity/cover.webp",
-      "gallery": [
-        { "src": "img/dx-ball-antigravity/01-gameplay.webp", "alt": "Gameplay", "caption": "Neon Dx Ball — ball speed scales with every brick" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "A fast-completion take on DX Ball: one level, and the ball speeds up as the grid empties, so the last bricks are the hardest."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "Scaling speed dynamically changes how the game feels more than any amount of level design. Tuning it so it stays fair is the whole trick."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
-    {
-      "slug": "flappy-bird",
-      "name": "Flappy Bird",
-      "platform": "Game",
-      "year": "2024",
-      "status": "Playable",
-      "category": "games",
-      "summary": "Clone in a single HTML file, open and play.",
-      "tags": ["HTML", "Canvas", "Game"],
-      "stack": ["HTML", "Canvas 2D", "JavaScript"],
-      "cover": "img/flappy-bird/cover.webp",
-      "gallery": [
-        { "src": "img/flappy-bird/01-gameplay.webp", "alt": "Gameplay", "caption": "Flappy Bird — the whole game in one HTML file" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "The classic, rebuilt as a single file. One tap, one obstacle pattern, one score that you keep trying to beat."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The game is small enough to hold in your head entirely, which makes it a good way to keep your hands on the fundamentals."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
       "slug": "taskbazar",
@@ -625,13 +1056,34 @@
       "status": "Finished",
       "category": "softwares",
       "summary": "Micro-task marketplace for Bangladesh — proof in, taka out to bKash, Nagad or USDT.",
-      "tags": ["Next.js", "Capacitor", "Web"],
-      "stack": ["Next.js", "Prisma", "Capacitor", "SQLite"],
+      "tags": [
+        "Next.js",
+        "Capacitor",
+        "Web"
+      ],
+      "stack": [
+        "Next.js",
+        "Prisma",
+        "Capacitor",
+        "SQLite"
+      ],
       "cover": "img/taskbazar/cover.webp",
       "gallery": [
-        { "src": "img/taskbazar/01-landing.webp", "alt": "Landing", "caption": "Landing — the promise, the payout rails, and the live counters" },
-        { "src": "img/taskbazar/02-jobs.webp", "alt": "Find jobs", "caption": "Find jobs — escrow-backed rewards, filtered by platform" },
-        { "src": "img/taskbazar/03-wallet.webp", "alt": "Wallet", "caption": "Wallet — earning, pending and deposit balances, one ledger" }
+        {
+          "src": "img/taskbazar/01-landing.webp",
+          "alt": "Landing",
+          "caption": "Landing — the promise, the payout rails, and the live counters"
+        },
+        {
+          "src": "img/taskbazar/02-jobs.webp",
+          "alt": "Find jobs",
+          "caption": "Find jobs — escrow-backed rewards, filtered by platform"
+        },
+        {
+          "src": "img/taskbazar/03-wallet.webp",
+          "alt": "Wallet",
+          "caption": "Wallet — earning, pending and deposit balances, one ledger"
+        }
       ],
       "body": [
         {
@@ -643,89 +1095,190 @@
           "p": "Two audiences, one codebase. Employers post campaigns and review proofs, workers do them and chase payouts, and both sit behind the same Next.js app. It ships twice as well — as the web app, and wrapped in Capacitor as an Android shell that loads the same deployment, so a UI change reaches the phone without a store release. The ledger is the careful part: earning, pending and deposit balances are separate, and a withdrawal is a request against escrow rather than a number the client can edit."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
-      "slug": "quran",
-      "name": "Hafezi Qur\u2019an",
+      "slug": "tuee",
+      "name": "Tuee",
       "platform": "Android",
       "year": "2026",
       "status": "Finished",
       "category": "apps",
-      "summary": "A mushaf reader that behaves like a mushaf \u2014 page-accurate, offline, in Bengali.",
-      "tags": ["Kotlin", "Android", "Offline"],
-      "stack": ["Kotlin", "Android", "Uthmani script", "Audio playback"],
-      "cover": "img/quran/cover.webp",
+      "summary": "Home-cooked meals — native Android app.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Native"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Jetpack"
+      ],
+      "cover": "img/tuee/cover.webp",
       "gallery": [
-        { "src": "img/quran/01-reader.webp", "alt": "Reading page", "caption": "Reading \u2014 a full mushaf page, para and page in the footer" },
-        { "src": "img/quran/02-surahs.webp", "alt": "Surah index", "caption": "Index \u2014 114 surahs and 30 paras, searchable" },
-        { "src": "img/quran/03-surah-start.webp", "alt": "Surah opening", "caption": "Opening \u2014 surah header with place of revelation and verse count" }
+        {
+          "src": "img/tuee/01-recipes.webp",
+          "alt": "Recipes",
+          "caption": "Recipes — 41 dishes across 10 cuisines"
+        },
+        {
+          "src": "img/tuee/02-recipes-list.webp",
+          "alt": "Shortlist",
+          "caption": "The shortlist — what is safe for both of you, with calories"
+        },
+        {
+          "src": "img/tuee/03-chat.webp",
+          "alt": "Chat",
+          "caption": "Chat — a private thread for two, plus a kitchen assistant"
+        },
+        {
+          "src": "img/tuee/04-meal-plan.webp",
+          "alt": "Meal plan",
+          "caption": "Meal plan — the week, the dish catalogue and the shopping list"
+        }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "Opens straight into a page of the mushaf, not a list of verses. Page down and you move through the Qur\u2019an the way it is printed, with the para and page number sitting in the footer and the surah name in the header. A sheet holds all 114 surahs and 30 paras with search, and there are reciters, bookmarks and an about screen behind the bottom bar."
+          "p": "Connects people who cook at home with people who want to eat it. Browsing, ordering, and the usual marketplace flow, built as a native Android app."
         },
         {
-          "h": "Why it\u2019s interesting",
-          "p": "The hard requirement is fidelity: Uthmani script, the right ligatures, the ayah markers, and a page break that falls where the printed page breaks \u2014 get any of that wrong and readers notice immediately. Everything is bundled, so the whole musfah works with no network, and the interface is in Bengali because that is who it is for."
+          "h": "Why it's interesting",
+          "p": "Started as a web build, later rebuilt natively for the feel and the platform integration. Carrying the design language across that change without losing the details was the real exercise."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
-      "slug": "muaz-app",
-      "name": "MUAZ APP",
+      "slug": "volume-control-pro",
+      "name": "Volume Control Pro",
       "platform": "Android",
-      "year": "2026",
+      "year": "2025",
       "status": "Finished",
       "category": "apps",
-      "summary": "Measure a room in AR, turn wall area into paint litres, and price the job.",
-      "tags": ["Kotlin", "ARCore", "Android"],
-      "stack": ["Kotlin", "Android", "ARCore", "Material 3"],
-      "cover": "img/muaz-app/cover.webp",
+      "summary": "Fine-grained volume control the stock panel never gave you.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Audio"
+      ],
+      "stack": [
+        "Kotlin",
+        "Android",
+        "AudioManager"
+      ],
+      "cover": "img/volume-control-pro/cover.webp",
       "gallery": [
-        { "src": "img/muaz-app/01-report.webp", "alt": "Project report", "caption": "Project report \u2014 wall area, litres at two coats, estimated budget" },
-        { "src": "img/muaz-app/02-catalogue.webp", "alt": "Paint catalogue", "caption": "Catalogue \u2014 Gems Bond products with coverage and TP rates" }
+        {
+          "src": "img/volume-control-pro/01-mixer.webp",
+          "alt": "Mixer",
+          "caption": "Mixer — per-app levels, the system bus and automation profiles"
+        }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "A painting contractor\u2019s tool. Scan a wall or a whole four-wall room with the camera, or type length \u00d7 width \u00d7 height by hand, and the app turns that into paintable area, litres needed at two coats, and a budget in taka. Products come from a Gems Bond catalogue with real TP rates and per-product coverage."
+          "p": "More steps, per-stream control, and the adjustments Android's default panel hides behind three taps."
         },
         {
-          "h": "Why it\u2019s interesting",
-          "p": "Two ways into the same number: an AR pass for speed, manual entry for when the room is awkward or the light is bad. The estimate is the part that has to be right \u2014 litres come from coverage, not from a flat rule of thumb, so a 110 sft/L silk finish and a 95 sft/L budget matt price differently for the same wall."
+          "h": "Why it's interesting",
+          "p": "Android's audio streams are separate and each has its own rules. Presenting them together without confusing anyone was the whole design problem."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     },
     {
-      "slug": "chatbuddy",
-      "name": "ChatBuddy",
-      "platform": "Android",
-      "year": "2026",
+      "slug": "wattscope",
+      "name": "WattScope",
+      "platform": "Desktop",
+      "year": "2025",
       "status": "Finished",
-      "category": "apps",
-      "summary": "A chat app that talks to the model straight from the phone \u2014 no server in between.",
-      "tags": ["Kotlin", "Groq API", "Android"],
-      "stack": ["Kotlin", "Android", "Groq API", "Streaming HTTP"],
-      "cover": "img/chatbuddy/cover.webp",
+      "category": "softwares",
+      "summary": "Power-supply wattage calculator for PC builds.",
+      "tags": [
+        "C#",
+        ".NET",
+        "Desktop"
+      ],
+      "stack": [
+        "C#",
+        ".NET",
+        "WPF"
+      ],
+      "cover": "img/wattscope/cover.webp",
       "gallery": [
-        { "src": "img/chatbuddy/01-chat.webp", "alt": "Conversation", "caption": "Conversation \u2014 streaming answers, plain bubbles, nothing in the way" },
-        { "src": "img/chatbuddy/02-history.webp", "alt": "Chat history", "caption": "History \u2014 every session kept locally, one tap to reopen" }
+        {
+          "src": "img/wattscope/01-dashboard.webp",
+          "alt": "Dashboard",
+          "caption": "Dashboard — live wall-power estimate, breakdown and a 60-second chart"
+        }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "A chat client with no backend of its own. The phone calls the model API directly, streams the answer into the bubble, and keeps every conversation on the device. Sidebar for past chats, one button for a new one."
+          "p": "Add up the parts of a build and get an honest recommendation for how much power supply it needs, with headroom rather than a marketing number."
         },
         {
-          "h": "Why it\u2019s interesting",
-          "p": "Running without a server means the phone owns everything: request shape, retries, and rate limits. The app keeps a small pool of API keys and rotates through them, cooling down a key after a rate limit and retiring one the provider rejects outright, so a conversation keeps going when a single key would have stopped it. Provider details are deliberately kept out of the UI \u2014 the assistant is ChatBuddy and nothing else."
+          "h": "Why it's interesting",
+          "p": "A small tool where the value is entirely in the numbers being right and the interface staying out of the way."
         }
       ],
-      "links": { "repo": null, "demo": null }
+      "links": {
+        "repo": null,
+        "demo": null
+      }
+    },
+    {
+      "slug": "youtube-fastforward",
+      "name": "YouTube FastForward",
+      "platform": "Browser",
+      "year": "2026",
+      "status": "Finished",
+      "category": "tools",
+      "summary": "Sponsor skipping plus playback speed and measurement-driven volume levelling.",
+      "tags": [
+        "Chrome",
+        "JavaScript",
+        "Extension"
+      ],
+      "stack": [
+        "Manifest V3",
+        "JavaScript",
+        "Web Audio",
+        "dBFS AGC"
+      ],
+      "cover": "img/youtube-fastforward/cover.webp",
+      "gallery": [
+        {
+          "src": "img/youtube-fastforward/01-popup.webp",
+          "alt": "Popup",
+          "caption": "Popup - auto-skip categories, time saved and segments skipped"
+        }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Keyboard-driven playback speed, and a leveller that reads the actual loudness of the audio and normalises it, so quiet videos and loud ads end up at the same volume."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Volume levelling by measurement rather than guesswork: a rolling dBFS reading feeds an automatic gain control. Most of the bug history came from edge cases — the first Short, the stalled measurement window, the watchdog that killed the leveller after a track change."
+        }
+      ],
+      "links": {
+        "repo": null,
+        "demo": null
+      }
     }
   ]
 }
