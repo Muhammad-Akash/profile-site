@@ -86,6 +86,33 @@
       }
     },
     {
+      "slug": "barivara",
+      "name": "BariVara",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Rent ledger for a whole building — every flat, every month, one sheet.",
+      "tags": ["Kotlin", "Compose", "Offline"],
+      "stack": ["Kotlin", "Jetpack Compose", "Room", "Google Sheets"],
+      "cover": "img/barivara/cover.webp",
+      "gallery": [
+        { "src": "img/barivara/01-list.webp", "alt": "Collection", "caption": "Collection — the month’s total, what is paid and what is still due" },
+        { "src": "img/barivara/02-sheet.webp", "alt": "Monthly sheet", "caption": "Sheet — rent, water and waste per flat, edited in place" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "One building, one month. Rent, water and waste for every flat, with a running total for the building, the 15% advance held back, and a status per tenant: paid, part-paid or due. Meter readings get their own ledger."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The list, the monthly sheet and the header all read from the same rows, so recording one payment changes three places at once — no re-entering the month. It exports to Google Sheets or to an offline backup that can be restored later, which is what makes it usable without a server."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
       "slug": "bloomly",
       "name": "Bloomly",
       "platform": "Android",
@@ -699,7 +726,7 @@
       "year": "2026",
       "status": "Finished",
       "category": "apps",
-      "summary": "Measure a room in AR, turn wall area into paint litres, and price the job.",
+      "summary": "AR room measurement that turns wall area into paint litres and a taka estimate — a full edition, or pay per file.",
       "tags": [
         "Kotlin",
         "ARCore",
@@ -713,25 +740,17 @@
       ],
       "cover": "img/muaz-app/cover.webp",
       "gallery": [
-        {
-          "src": "img/muaz-app/01-report.webp",
-          "alt": "Project report",
-          "caption": "Project report — wall area, litres at two coats, estimated budget"
-        },
-        {
-          "src": "img/muaz-app/02-catalogue.webp",
-          "alt": "Paint catalogue",
-          "caption": "Catalogue — Gems Bond products with coverage and TP rates"
-        }
+        { "src": "img/muaz-app/01-estimate.webp", "alt": "Project files", "caption": "Project files — wall area, litres at two coats and the budget for each room" },
+        { "src": "img/muaz-app/02-free.webp", "alt": "Free edition", "caption": "The free edition — the scan is free, each project file is ৳10" }
       ],
       "body": [
         {
           "h": "What it does",
-          "p": "A painting contractor’s tool. Scan a wall or a whole four-wall room with the camera, or type length × width × height by hand, and the app turns that into paintable area, litres needed at two coats, and a budget in taka. Products come from a Gems Bond catalogue with real TP rates and per-product coverage."
+          "p": "A painting contractor’s tool. Scan a wall or a whole four-wall room with the camera, or type length × width × height by hand, and the app turns that into paintable area, litres at two coats, and a budget in taka. Products carry real coverage and TP rates, so a silk finish and a budget matt price differently for the same wall."
         },
         {
           "h": "Why it’s interesting",
-          "p": "Two ways into the same number: an AR pass for speed, manual entry for when the room is awkward or the light is bad. The estimate is the part that has to be right — litres come from coverage, not from a flat rule of thumb, so a 110 sft/L silk finish and a 95 sft/L budget matt price differently for the same wall."
+          "p": "Two ways into the same number — an AR pass for speed, manual entry when the room is awkward — and two editions from one source. Pro unlocks everything; Free gives the measurement away and charges per project file, so the paywall sits between the scan and the PDF rather than in front of the work."
         }
       ],
       "links": {
@@ -867,6 +886,33 @@
         "repo": null,
         "demo": null
       }
+    },
+    {
+      "slug": "netmeter",
+      "name": "NetMeter",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Live speed in the status bar, with today and 30-day usage split by Wi-Fi and mobile.",
+      "tags": ["Kotlin", "Android", "Utility"],
+      "stack": ["Kotlin", "Jetpack Compose", "Android"],
+      "cover": "img/netmeter/cover.webp",
+      "gallery": [
+        { "src": "img/netmeter/01-home.webp", "alt": "Live speed", "caption": "Live speed — download, upload and the 30-day total, with Wi-Fi and mobile counted apart" },
+        { "src": "img/netmeter/02-settings.webp", "alt": "Usage and settings", "caption": "Seven-day chart and the settings that decide what the icon shows" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A persistent icon in the status bar shows live download and upload speed. Behind it the app keeps the record: today, the last 30 days, and a seven-day chart with Wi-Fi and mobile measured separately."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Something that runs above every other app has to stay cheap — one ongoing notification, no second screen to open. The counters survive reboots, and the same numbers drive the icon and the chart, so today’s total and the last bar can never disagree."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
     },
     {
       "slug": "no-ads-qibla-compass",
@@ -1093,6 +1139,34 @@
         "repo": null,
         "demo": null
       }
+    },
+    {
+      "slug": "scion",
+      "name": "Scion",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "Describe an idea; Scion builds a working website or React Native app and previews it on your phone.",
+      "tags": ["TypeScript", "Expo", "LLM"],
+      "stack": ["TypeScript", "Expo", "Node", "Postgres", "esbuild"],
+      "cover": "img/scion/cover.webp",
+      "gallery": [
+        { "src": "img/scion/01-showcase.webp", "alt": "Live builder", "caption": "Live builder — a prompt becomes a checked-off build, then a working preview", "wide": true },
+        { "src": "img/scion/02-features.webp", "alt": "Capabilities", "caption": "Two output kinds: static sites and runnable Expo apps, plus Bangla and English voice", "wide": true },
+        { "src": "img/scion/03-login.webp", "alt": "Android build", "caption": "The Android build — sign in, then describe what you want" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Type a sentence, speak it in Bangla or English, or attach a reference photo. Scion plans the build, writes the files and previews a live website or a React Native app inside a device frame — then exports the source as a zip."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The preview is the hard part: a generated App.tsx is compiled with react-native-web on the server and rendered at its true logical viewport, so the phone frame, notch, safe areas and status-bar contrast match a real device instead of a resized web page. A two-pool quota — weekly plus a rolling five hours — fails closed, and a failed build releases its reservation."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
     },
     {
       "slug": "sticky-note",
