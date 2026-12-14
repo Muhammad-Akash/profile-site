@@ -44,6 +44,35 @@
       }
     },
     {
+      "slug": "ak-platform",
+      "name": "AK Platform",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "A Bangla-first task-and-earn platform — members submit proof, admins approve it, and coins pay out to bKash, Nagad or Rocket.",
+      "tags": ["Node.js", "SQLite", "Bangla"],
+      "stack": ["Node.js", "SQLite", "Vanilla JS"],
+      "cover": "img/ak-platform/cover.webp",
+      "gallery": [
+        { "src": "img/ak-platform/01-why.webp", "alt": "Why AK Platform", "caption": "The pitch in one screen — no ads, admin review, instant payout", "wide": true },
+        { "src": "img/ak-platform/02-tasks.webp", "alt": "Available tasks", "caption": "The day's work — each task priced, with its own submit button", "wide": true },
+        { "src": "img/ak-platform/03-member.webp", "alt": "Member dashboard", "caption": "The member side — balance, approved accounts, recent submissions", "wide": true },
+        { "src": "img/ak-platform/04-admin.webp", "alt": "Admin control center", "caption": "The admin side — queues, date-wise sheets, payouts and an audit log", "wide": true }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A complete task-and-earn site with two halves. The member panel is where people pick a task, submit their proof and watch coins land in a wallet; the admin control centre is where every submission is reviewed with a good count and a rejection reason, then paid out through bKash, Nagad or Rocket. Referrals, a target bonus, withdrawals and date-wise cookie sheets sit alongside them."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "It is Bangla-first on a warm paper design system, and deliberately dependency-free: Node's built-in SQLite holds the database, and the front end is static HTML, CSS and vanilla JS over one small server. The admin side does the unglamorous work that makes a payout platform trustworthy — per-date submission sheets, locked accounts, an audit trail, and a password reveal that is encrypted at rest."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
       "slug": "automated-chatbot",
       "name": "Automated Chatbot",
       "platform": "AI",
@@ -620,6 +649,62 @@
       }
     },
     {
+      "slug": "demo-exchange",
+      "name": "Demo Exchange",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "A fully interactive crypto exchange demo — live markets, a spot terminal, swaps and a sandbox wallet.",
+      "tags": ["Next.js", "React", "Trading UI"],
+      "stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
+      "cover": "img/demo-exchange/cover.webp",
+      "gallery": [
+        { "src": "img/demo-exchange/01-markets.webp", "alt": "Markets", "caption": "Eighteen pairs, categories, sparklines and a watchlist", "wide": true },
+        { "src": "img/demo-exchange/02-trade.webp", "alt": "Spot terminal", "caption": "Candles, volume, live depth and market or limit orders", "wide": true },
+        { "src": "img/demo-exchange/03-assets.webp", "alt": "Portfolio", "caption": "Total value, allocation, P&L curve and every balance", "wide": true },
+        { "src": "img/demo-exchange/04-earn.webp", "alt": "Earn", "caption": "Flexible and fixed products with a working yield calculator", "wide": true }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A front-end-only crypto exchange: eighteen pairs, a spot terminal with candles, order book and trade history, instant swaps, a portfolio with allocation and P&L, deposits, withdrawals, earn products and a three-step KYC flow — all backed by a sandbox wallet rather than real money."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "Every workflow is real enough to use. Market data streams from Binance with a simulated fallback, the charts are lightweight-charts, and orders, swaps and transfers actually move the demo balance and write history. It is Next.js 16 and React 19 on Tailwind v4, shipped as a static export so the whole exchange runs from a folder."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
+      "slug": "devsphere",
+      "name": "DevSphere",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "One-page landing for a developer community — the whole page has one job: get you into the group.",
+      "tags": ["HTML", "CSS", "Community"],
+      "stack": ["HTML", "CSS", "Vanilla JS"],
+      "cover": "img/devsphere/cover.webp",
+      "gallery": [
+        { "src": "img/devsphere/01-community.webp", "alt": "Community", "caption": "What the group is — five things it offers, in one scroll", "wide": true },
+        { "src": "img/devsphere/02-connections.webp", "alt": "Disciplines", "caption": "Six disciplines, one room — the work people bring", "wide": true }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A single page for DevSphere, a global community for developers and designers: what the group is, the six disciplines it covers, who it is for, and one route in — the Facebook group."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "No framework and no build step. The hero runs a canvas network that drifts and reacts to the pointer, sections reveal on scroll, and the whole thing is one HTML file with one stylesheet and two small scripts, served straight from GitHub Pages."
+        }
+      ],
+      "links": { "repo": null, "demo": "https://muhammad-akash.github.io/devsphere/" }
+    },
+    {
       "slug": "loadshedding-alert",
       "name": "LoadShedding Alert",
       "platform": "Web",
@@ -973,6 +1058,33 @@
       }
     },
     {
+      "slug": "muaz-website",
+      "name": "MUAZ APP Website",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "The public site for MUAZ APP — Bengali, download-first, live at muazapp.com.",
+      "tags": ["HTML", "Bengali", "SEO"],
+      "stack": ["HTML", "CSS", "Vanilla JS"],
+      "cover": "img/muaz-website/cover.webp",
+      "gallery": [
+        { "src": "img/muaz-website/01-ar.webp", "alt": "AR measurement", "caption": "The pitch in one comparison — tape and estimate against one AR pass", "wide": true },
+        { "src": "img/muaz-website/02-screens.webp", "alt": "App screens", "caption": "Every claim followed by a screen — the real Bengali interface", "wide": true }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "The public face of MUAZ APP: what the AR measurement does, the paint brands it prices, real app screens, an FAQ and the download. Written in Bengali for the contractors who use it, with the English app name kept as the mark."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The page has to sell a tool to people who may never have installed an app before, so the first screen is a wall being measured rather than a feature list, and every claim is followed by a screenshot. It stays a static page — structured data and Open Graph tags included — so it loads fast on mobile data."
+        }
+      ],
+      "links": { "repo": null, "demo": "https://muazapp.com/" }
+    },
+    {
       "slug": "pc-controller",
       "name": "PC Controller",
       "platform": "Desktop",
@@ -1170,6 +1282,34 @@
       }
     },
 
+    {
+      "slug": "pomegranate",
+      "name": "Pomegranate",
+      "platform": "Web",
+      "year": "2026",
+      "status": "Finished",
+      "category": "softwares",
+      "summary": "Editorial landing page for a fruit — the history, the numbers, and how to open one without staining your shirt.",
+      "tags": ["HTML", "CSS", "Editorial"],
+      "stack": ["HTML", "CSS", "Vanilla JS"],
+      "cover": "img/pomegranate/cover.webp",
+      "gallery": [
+        { "src": "img/pomegranate/01-history.webp", "alt": "History", "caption": "Old as myth — the fruit in trade, medicine and verse", "wide": true },
+        { "src": "img/pomegranate/02-ritual.webp", "alt": "The ritual", "caption": "Open it like you mean it — three steps, ninety seconds", "wide": true },
+        { "src": "img/pomegranate/03-flesh.webp", "alt": "In the flesh", "caption": "Ruby red, every way — the arils photographed as they arrive", "wide": true }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "A one-page ode to the pomegranate: the myth, the nutrition numbers, a three-step way to open one, and a photo set of the arils. Serif display type over real photography, with a single accent colour doing all the work."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "It is a typography exercise as much as a page — the scale jump between the italic “rubies” and the small-caps labels, and a long scroll that keeps changing rhythm: cream, then a full-bleed burgundy section, then photography. Everything is static HTML and CSS, so it opens from a folder with no server."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
     {
       "slug": "sticky-note",
       "name": "Sticky Note",
