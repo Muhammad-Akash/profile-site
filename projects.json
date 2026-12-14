@@ -710,7 +710,7 @@
       "platform": "Web",
       "year": "2026",
       "status": "Finished",
-      "category": "websites",
+      "category": "softwares",
       "summary": "Local-first power-cut pre-alerts, built for Bangladesh.",
       "tags": [
         "FastAPI",
