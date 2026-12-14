@@ -1069,6 +1069,35 @@
       }
     },
     {
+      "slug": "scion",
+      "name": "Scion",
+      "platform": "Android",
+      "year": "2026",
+      "status": "Finished",
+      "category": "apps",
+      "summary": "Describe an idea; Scion builds a working website or React Native app and previews it on your phone.",
+      "tags": ["TypeScript", "Expo", "LLM"],
+      "stack": ["TypeScript", "Expo", "Node", "Postgres", "esbuild"],
+      "cover": "img/scion/cover.webp",
+      "gallery": [
+        { "src": "img/scion/01-chat.webp", "alt": "Chat build", "caption": "Chat \u2014 a prompt becomes a checked-off build, then a ready preview" },
+        { "src": "img/scion/02-app.webp", "alt": "Generated app", "caption": "A generated app \u2014 a pomodoro timer Scion built and previewed" },
+        { "src": "img/scion/03-showcase.webp", "alt": "Outputs", "caption": "Real outputs \u2014 five apps and sites generated inside Scion", "wide": true },
+        { "src": "img/scion/04-login.webp", "alt": "Android build", "caption": "The Android build \u2014 sign in, then describe what you want" }
+      ],
+      "body": [
+        {
+          "h": "What it does",
+          "p": "Type a sentence, speak it in Bangla or English, or attach a reference photo. Scion plans the build, writes the files and previews a live website or a React Native app inside a device frame — then exports the source as a zip."
+        },
+        {
+          "h": "Why it's interesting",
+          "p": "The preview is the hard part: a generated App.tsx is compiled with react-native-web on the server and rendered at its true logical viewport, so the phone frame, notch, safe areas and status-bar contrast match a real device instead of a resized web page. A two-pool quota — weekly plus a rolling five hours — fails closed, and a failed build releases its reservation."
+        }
+      ],
+      "links": { "repo": null, "demo": null }
+    },
+    {
       "slug": "shohozbill",
       "name": "ShohozBill",
       "platform": "Android",
@@ -1140,34 +1169,7 @@
         "demo": null
       }
     },
-    {
-      "slug": "scion",
-      "name": "Scion",
-      "platform": "Web",
-      "year": "2026",
-      "status": "Finished",
-      "category": "softwares",
-      "summary": "Describe an idea; Scion builds a working website or React Native app and previews it on your phone.",
-      "tags": ["TypeScript", "Expo", "LLM"],
-      "stack": ["TypeScript", "Expo", "Node", "Postgres", "esbuild"],
-      "cover": "img/scion/cover.webp",
-      "gallery": [
-        { "src": "img/scion/01-showcase.webp", "alt": "Live builder", "caption": "Live builder — a prompt becomes a checked-off build, then a working preview", "wide": true },
-        { "src": "img/scion/02-features.webp", "alt": "Capabilities", "caption": "Two output kinds: static sites and runnable Expo apps, plus Bangla and English voice", "wide": true },
-        { "src": "img/scion/03-login.webp", "alt": "Android build", "caption": "The Android build — sign in, then describe what you want" }
-      ],
-      "body": [
-        {
-          "h": "What it does",
-          "p": "Type a sentence, speak it in Bangla or English, or attach a reference photo. Scion plans the build, writes the files and previews a live website or a React Native app inside a device frame — then exports the source as a zip."
-        },
-        {
-          "h": "Why it's interesting",
-          "p": "The preview is the hard part: a generated App.tsx is compiled with react-native-web on the server and rendered at its true logical viewport, so the phone frame, notch, safe areas and status-bar contrast match a real device instead of a resized web page. A two-pool quota — weekly plus a rolling five hours — fails closed, and a failed build releases its reservation."
-        }
-      ],
-      "links": { "repo": null, "demo": null }
-    },
+
     {
       "slug": "sticky-note",
       "name": "Sticky Note",

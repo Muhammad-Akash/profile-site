@@ -115,9 +115,9 @@ Screenshots live in `img/<slug>/` and are referenced by relative path.
 Images are WebP, not PNG — the set was 9.3 MB as PNG and is under 3 MB as WebP
 with no visible difference.
 
-Every project now has real art: fifteen Android apps (eleven captured from the
+Every project now has real art: sixteen Android apps (eleven captured from the
 Pixel 9a, the rest built or captured locally), three browser games captured in
-headless Chrome, six desktop or web apps, and one browser-extension popup. To
+headless Chrome, five desktop or web apps, and one browser-extension popup. To
 replace one, drop a `cover.webp` in `img/<slug>/` and point that project's
 `"cover"` field at it.
 
