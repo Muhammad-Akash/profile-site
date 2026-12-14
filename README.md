@@ -117,9 +117,9 @@ with no visible difference.
 
 Every project now has real art: sixteen Android apps (eleven captured from the
 Pixel 9a, the rest built or captured locally), three browser games captured in
-headless Chrome, ten desktop or web apps, and one browser-extension popup. To
-replace one, drop a `cover.webp` in `img/<slug>/` and point that project's
-`"cover"` field at it.
+headless Chrome, seven websites, five desktop or server apps, and one
+browser-extension popup. To replace one, drop a `cover.webp` in `img/<slug>/`
+and point that project's `"cover"` field at it.
 
 Statuses: every finished project reads `Finished`, the three games read
 `Playable`, and Automated Chatbot reads `Running` because the service is live.
